@@ -1,0 +1,98 @@
+{
+    "app": {
+        "path": "\/assets\/app-4dbeb98bc58d6f615f277d8e9fb50374.js",
+        "type": "js"
+    },
+    "\/assets\/styles\/app.css": {
+        "path": "\/assets\/styles\/app-713d9828d7058036a44786836080554c.css",
+        "type": "css"
+    },
+    "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-21a865cc30e9ca9bce637d97524eccbf.js",
+        "type": "js"
+    },
+    "\/assets\/@symfony\/ux-chartjs\/controller.js": {
+        "path": "\/assets\/@symfony\/ux-chartjs\/controller-2b631fe9f6962343d71ebbe25f0594ec.js",
+        "type": "js"
+    },
+    "\/assets\/@symfony\/ux-turbo\/turbo_controller.js": {
+        "path": "\/assets\/@symfony\/ux-turbo\/turbo_controller-f3040d8b6a5a81530e1ea5ec500d1142.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/accordion_controller.js": {
+        "path": "\/assets\/controllers\/accordion_controller-34e5165e531924dd44bba4e2d394b85f.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/autocomplete_controller.js": {
+        "path": "\/assets\/controllers\/autocomplete_controller-ca611c7d25bdc1a73e06e56c7f688032.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/counter_controller.js": {
+        "path": "\/assets\/controllers\/counter_controller-f7c992bb4ecfabaa5c832f7a58ee22ca.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/cropper_controller.js": {
+        "path": "\/assets\/controllers\/cropper_controller-d84afe8242d72eec71a38b6f450f1d77.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/dropzone_controller.js": {
+        "path": "\/assets\/controllers\/dropzone_controller-99cfac4eb2ae5cd2d95e31eec178f52b.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/hello_controller.js": {
+        "path": "\/assets\/controllers\/hello_controller-87b6385829902356204e988334af9bf5.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/notify_controller.js": {
+        "path": "\/assets\/controllers\/notify_controller-297925febf090d154fda47db99a49ac6.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/slideshow_controller.js": {
+        "path": "\/assets\/controllers\/slideshow_controller-67d2981de0be0e51398b94885e02a753.js",
+        "type": "js"
+    },
+    "\/assets\/@symfony\/ux-leaflet-map\/map_controller.js": {
+        "path": "\/assets\/@symfony\/ux-leaflet-map\/map_controller-ced50d62325e343c168bf8c8c56b853e.js",
+        "type": "js"
+    },
+    "@hotwired\/stimulus": {
+        "path": "\/assets\/vendor\/@hotwired\/stimulus\/stimulus.index-4b8ccd71e6b1c4ddba22853d5a50a26c.js",
+        "type": "js"
+    },
+    "@symfony\/stimulus-bundle": {
+        "path": "\/assets\/@symfony\/stimulus-bundle\/loader-5751ad1ee2975e725a94d8121d153d17.js",
+        "type": "js"
+    },
+    "@hotwired\/turbo": {
+        "path": "\/assets\/vendor\/@hotwired\/turbo\/turbo.index-564fc8cec0ce9342d1531c6803551607.js",
+        "type": "js"
+    },
+    "chart.js": {
+        "path": "\/assets\/vendor\/chart.js\/chart.js.index-32bc134fa0db370cbc034df922dad66e.js",
+        "type": "js"
+    },
+    "@kurkle\/color": {
+        "path": "\/assets\/vendor\/@kurkle\/color\/color.index-cb9643b43060e01d0353a24111b0e62a.js",
+        "type": "js"
+    },
+    "leaflet": {
+        "path": "\/assets\/vendor\/leaflet\/leaflet.index-63df962efa2291c98faecac6c65e0647.js",
+        "type": "js"
+    },
+    "leaflet\/dist\/leaflet.min.css": {
+        "path": "\/assets\/vendor\/leaflet\/dist\/leaflet.min-eca67356f10ad8812f66fd3ac8e63d08.css",
+        "type": "css"
+    },
+    "@symfony\/ux-chartjs": {
+        "path": "\/assets\/@symfony\/ux-chartjs\/controller-2b631fe9f6962343d71ebbe25f0594ec.js",
+        "type": "js"
+    },
+    "@symfony\/ux-leaflet-map": {
+        "path": "\/assets\/@symfony\/ux-leaflet-map\/map_controller-ced50d62325e343c168bf8c8c56b853e.js",
+        "type": "js"
+    },
+    "@symfony\/ux-turbo": {
+        "path": "\/assets\/@symfony\/ux-turbo\/turbo_controller-f3040d8b6a5a81530e1ea5ec500d1142.js",
+        "type": "js"
+    }
+}
