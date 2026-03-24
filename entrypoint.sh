@@ -32,6 +32,12 @@ fi
 echo "📦 Installing PHP dependencies with Composer..."
 composer install --no-interaction --prefer-dist --optimize-autoloader
 
+echo " Migrate database schema..."
+php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+
+echo "Fixture database..."
+php bin/console doctrine:fixtures:load --no-interaction
+
 # Clear and warm up the Symfony cache
 if [ "$APP_ENV" != "prod" ]; then
     echo "🧹 Clearing Symfony cache..."

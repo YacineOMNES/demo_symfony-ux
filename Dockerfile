@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Installer l'extension PHP intl
-RUN install-php-extensions intl
+# Installer les extensions PHP nécessaires
+RUN install-php-extensions intl pdo_mysql
 
 # Installation de Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -20,14 +20,15 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Définir le répertoire de travail
 WORKDIR /app
 
-# Copier les fichiers de configuration pour les dépendances
-COPY composer.json composer.lock symfony.lock package.json package-lock.json ./
+# Layer cache : dépendances PHP (invalidé seulement si composer.* changent)
+COPY composer.json symfony.lock ./
+RUN composer install --no-scripts --prefer-dist --optimize-autoloader
 
-# Installation des dépendances PHP
-RUN composer install --no-scripts --prefer-dist --no-dev --optimize-autoloader
-
-# Installation des dépendances NPM (sans build, sera fait au démarrage)
-RUN npm ci --force
+# Layer cache : dépendances NPM (invalidé seulement si package.* changent)
+# npm install a besoin de vendor/ pour les deps file:vendor/symfony/...
+# On copie uniquement les assets UX nécessaires depuis le layer composer
+COPY package.json ./
+RUN npm install --force
 
 # Copier le reste du code source
 COPY . .

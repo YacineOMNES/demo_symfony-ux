@@ -1,0 +1,218 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Étudiants{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .actions-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.35);
+        }
+
+        .selected-student {
+            background: #f3f0ff;
+            border: 1px solid #d6bcfa;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .students-table thead th {
+            text-align: left;
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .students-table tbody td {
+            padding: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .students-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .students-table tbody tr:hover {
+            background: #eef2ff;
+        }
+
+        .drag-cell {
+            white-space: nowrap;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .drag-icon {
+            margin-right: 0.4rem;
+            cursor: grab;
+        }
+
+        tr[draggable="true"] {
+            cursor: grab;
+        }
+
+        tr[draggable="true"]:active {
+            cursor: grabbing;
+        }
+
+        .is-dragging {
+            opacity: 0.5;
+            border: 2px dashed #764ba2;
+        }
+
+        .is-drag-over {
+            border-top: 3px solid #667eea;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-block;
+            border: none;
+            border-radius: 6px;
+            padding: 0.42rem 0.7rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .action-select {
+            background: #667eea;
+        }
+
+        .action-select.is-selected {
+            background: #553c9a;
+            box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.25);
+        }
+
+        .action-edit {
+            background: #4c51bf;
+        }
+
+        .action-delete {
+            background: #e53e3e;
+        }
+
+        .delete-form {
+            margin: 0;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #718096;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .actions-bar {
+                justify-content: stretch;
+            }
+
+            .btn-primary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-btn {
+                text-align: center;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="page-header">
+            <h1>Gestion des Étudiants</h1>
+            <p>Consultez, réorganisez et gérez les étudiants de la liste.</p>
+        </div>
+
+        <div class="content">
+            <div class="actions-bar">
+                <a href="{{ path('etudiant_new') }}" class="btn-primary">Nouvel étudiant</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="students-table" data-controller="dragdrop" data-dragdrop-url-value="{{ path('etudiant_reorder') }}">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for etudiant in etudiants %}
+                            <tr
+                                draggable="true"
+                                data-dragdrop-target="item"
+                                data-id="{{ etudiant.id }}"
+                                data-action="dragstart->dragdrop#dragstart dragover->dragdrop#dragover dragleave->dragdrop#dragleave dragend->dragdrop#dragend drop->dragdrop#drop"
+                            >
+                                <td class="drag-cell"><span class="drag-icon">☰</span>{{ etudiant.position }}</td>
+                                <td>{{ etudiant.nom }}</td>
+                                <td>{{ etudiant.prenom }}</td>
+                                <td>{{ etudiant.email }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <a href="{{ path('etudiant_edit', { id: etudiant.id }) }}" class="action-btn action-edit">Éditer</a>
+                                        <form method="post" action="{{ path('etudiant_delete', { id: etudiant.id }) }}" class="delete-form" onsubmit="return confirm('Supprimer cet étudiant ?');">
+                                            <button type="submit" class="action-btn action-delete">Supprimer</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="empty-row">Aucun étudiant</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
